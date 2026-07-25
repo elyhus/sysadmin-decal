@@ -1,0 +1,16 @@
+#! /usr/bin/bash
+case "$1" in 
+	"new")
+		echo "$2 $3" >> book.txt;;
+	"list")
+		cat book.txt;;	   
+	"lookup")
+		cat book.txt | grep "$2" | awk '{print $NF}';;
+	"remove")
+		 sed -i  "/$2/d" book.txt;;
+	"clear")
+       		sed -i "d"  book.txt;;		
+	*)
+		echo "wrong name or number"
+
+esac 
